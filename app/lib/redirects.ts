@@ -29,7 +29,18 @@ export const redirectDefaults: RedirectDefaults = config.defaults ?? {};
  * Paths that belong to real pages. They are never treated as short-link
  * aliases, even if someone adds an alias with the same name.
  */
-export const RESERVED_PATHS = new Set(['communities', 'my-gaming', 'bg-gen', 'embed', 'embed-root']);
+export const RESERVED_PATHS = new Set([
+  'communities',
+  'my-gaming',
+  'login',
+  'auth',
+  'account',
+  'mod',
+  'admin',
+  'bg-gen',
+  'embed',
+  'embed-root',
+]);
 
 const aliasToEntry = new Map<string, RedirectEntry>();
 

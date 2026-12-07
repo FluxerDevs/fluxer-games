@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { INVITE_URL } from '@/app/lib/site';
+import AccountMenu, { type NavUser } from './AccountMenu';
 
 const linkBase =
   'inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-4';
@@ -12,7 +13,7 @@ const pageLinks = [
   { href: '/my-gaming', label: 'My gaming', shortLabel: 'My gaming', soon: true },
 ];
 
-export default function SiteNav() {
+export default function SiteNav({ user }: { user: NavUser | null }) {
   const pathname = usePathname();
 
   return (
@@ -52,6 +53,9 @@ export default function SiteNav() {
             </li>
           );
         })}
+        <li className="ml-0.5 border-l border-white/10 pl-1.5">
+          <AccountMenu user={user} />
+        </li>
       </ul>
     </nav>
   );
