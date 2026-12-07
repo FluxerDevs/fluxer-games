@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fluxer Gaming site
 
-## Getting Started
+The website and short links for Fluxer Gaming, an unofficial gaming community on Fluxer. Built with Next.js 16 (App Router) and Tailwind CSS 4.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. `npm run build` and `npm run lint` should pass before pushing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — home page (`app/(site)/page.tsx`)
+- `/communities` — other gaming communities, listed from `communities.json`
+- `/my-gaming` — placeholder, not built yet
+- `/bg-gen` — internal tool for making background and preview images
 
-## Learn More
+Pages under `app/(site)/` share the floating nav (`app/components/SiteNav.tsx`).
 
-To learn more about Next.js, take a look at the following resources:
+## Short links (`redirects.json`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+On `fluxer.games`, `/` and each alias redirect to a Fluxer invite; every other path goes to `www.fluxer.games`. Link-preview bots (Discord, Fluxer, WhatsApp…) get a page with Open Graph tags instead (`app/embed-root`, `app/embed/[alias]`). The logic is in `proxy.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `defaults` — the main invite, title, description and preview image.
+- `redirects` — one entry per person: `result` is their invite, `aliases` are the extra paths that point to it. `"@default"` means "use the default value".
+- Page paths (`communities`, `my-gaming`, …) can't be used as aliases; see `RESERVED_PATHS` in `app/lib/redirects.ts`.
 
-## Deploy on Vercel
+## Other communities (`communities.json`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+A list of objects:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```json
+[
+  {
+    "name": "Example Server",
+    "description": "One sentence on what it's about.",
+    "invite": "https://fluxer.gg/xxxxxxxx",
+    "tags": ["FPS", "EU"]
+  }
+]
+```
+
+`tags` is optional.
+
+## Branches
+
+Work on `dev`, or on a `dev-<topic>` branch cut from `dev` and merged back into it. Don't push to `main` directly.
