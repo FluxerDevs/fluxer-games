@@ -1,95 +1,32 @@
 import type { Metadata } from 'next';
-import redirectsConfig from '@/redirects.json';
-
-type RedirectEntry = {
-  aliases?: string[];
-  result: string;
-  title?: string;
-  description?: string;
-  image?: string;
-};
-
-type RedirectsConfig = {
-  defaults?: {
-    result?: string;
-    title?: string;
-    description?: string;
-    image?: string;
-  };
-  redirects?: Record<string, RedirectEntry>;
-};
+import { findRedirect, redirectDefaults, resolveValue } from '@/app/lib/redirects';
+import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, SITE_URL } from '@/app/lib/site';
 
 type Params = Promise<{ alias: string }>;
 
-const config = redirectsConfig as RedirectsConfig;
-const redirects = config.redirects || {};
-const defaults = config.defaults || {};
-
-const resolveValue = (value: string | undefined, defaultValue: string | undefined): string => {
-  if (value === '@default') return defaultValue || '';
-  return value || defaultValue || '';
-};
-
-const findRedirectByAlias = (alias: string) => {
-  const normalized = alias.toLowerCase();
-
-  for (const [, entry] of Object.entries(redirects)) {
-    if (!entry?.result) continue;
-
-    const matches =
-      Object.keys(redirects).find((k) => {
-        const e = redirects[k];
-        return (
-          k.toLowerCase() === normalized ||
-          e.aliases?.some((a) => a.toLowerCase() === normalized)
-        );
-      }) !== undefined;
-
-    if (matches) {
-      return entry;
-    }
-  }
-
-  return null;
-};
-
-export async function generateMetadata(props: {
-  params: Params;
-}): Promise<Metadata> {
+export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
   const { alias } = await props.params;
-  const entry = findRedirectByAlias(alias);
+  const entry = findRedirect(alias);
 
   if (!entry) {
-    return { title: 'Not Found', themeColor: '#4341d8' };
+    return { title: 'Not Found' };
   }
 
-  const title = resolveValue(entry.title, defaults.title) || 'Fluxer Gaming';
-  const description =
-    resolveValue(
-      entry.description,
-      defaults.description
-    ) ||
-    'The First and Best Gaming community in Fluxer, LFG, groups, games and free stuff!';
-  const image = resolveValue(entry.image, defaults.image) || '/card.webp';
-  const url = entry.result;
+  const title = resolveValue(entry.title, redirectDefaults.title) || SITE_NAME;
+  const description = resolveValue(entry.description, redirectDefaults.description) || SITE_DESCRIPTION;
+  const image = resolveValue(entry.image, redirectDefaults.image) || SITE_IMAGE;
 
   return {
-    metadataBase: new URL('https://fluxer.games'),
-    themeColor: '#4341d8',
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     openGraph: {
       type: 'website',
       title,
       description,
-      url,
-      siteName: 'Fluxer Gaming',
-      images: [
-        {
-          url: image,
-          alt: title,
-        },
-      ],
+      url: entry.result,
+      siteName: SITE_NAME,
+      images: [{ url: image, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -106,7 +43,7 @@ export async function generateMetadata(props: {
 
 export default async function EmbedAliasPage(props: { params: Params }) {
   const { alias } = await props.params;
-  const entry = findRedirectByAlias(alias);
+  const entry = findRedirect(alias);
 
   if (!entry) {
     return (
@@ -119,8 +56,7 @@ export default async function EmbedAliasPage(props: { params: Params }) {
   return (
     <main>
       <p>
-        Fluxer Gaming preview. Continue to{' '}
-        <a href={entry.result}>{entry.result}</a>.
+        {SITE_NAME} preview. Continue to <a href={entry.result}>{entry.result}</a>.
       </p>
     </main>
   );

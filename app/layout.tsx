@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, SITE_URL, THEME_COLOR } from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,29 +18,26 @@ const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
+};
+
 export const metadata: Metadata = {
-  title: "Fluxer Gaming",
-  description: "The First and Best Gaming community in Fluxer, LFG, groups, games and free stuff!",
-  metadataBase: new URL("https://fluxer.games"),
-  themeColor: "#4341d8",
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: "Fluxer Gaming",
-    description:
-      "The First and Best Gaming community in Fluxer, LFG, groups, games and free stuff!",
-    images: [
-      {
-        url: "/card.webp",
-      },
-    ],
-    siteName: "Fluxer Gaming",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [{ url: SITE_IMAGE }],
+    siteName: SITE_NAME,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fluxer Gaming",
-    description:
-      "The First and Best Gaming community in Fluxer, LFG, groups, games and free stuff!",
-    images: ["/card.webp"],
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [SITE_IMAGE],
   },
 };
 
