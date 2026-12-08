@@ -37,7 +37,7 @@ export default async function ModerationPage(props: { searchParams: Promise<{ st
             key={tab}
             href={`/mod?status=${tab}`}
             aria-current={tab === status ? 'page' : undefined}
-            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+            className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 text-sm sm:px-4 font-medium transition-colors ${
               tab === status ? 'border-white text-white' : 'border-transparent text-white/55 hover:text-white'
             }`}
           >

@@ -40,9 +40,13 @@ export default function AccountMenu({ user }: { user: NavUser | null }) {
     return (
       <Link
         href={`/login?next=${encodeURIComponent(pathname)}`}
-        className="inline-flex h-10 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap text-white/70 transition-colors hover:bg-white/8 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-4"
+        aria-label="Sign in"
+        className="inline-flex h-10 min-w-10 items-center justify-center rounded-full text-sm font-medium whitespace-nowrap text-white/70 transition-colors hover:bg-white/8 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-4"
       >
-        Sign in
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5 sm:hidden">
+          <path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0H3Z" />
+        </svg>
+        <span className="hidden sm:inline">Sign in</span>
       </Link>
     );
   }

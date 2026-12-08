@@ -20,7 +20,7 @@ export default function AddModeratorForm() {
           required
           placeholder="1481534099783626844"
           aria-describedby="userId-message"
-          className={`${inputClass} mt-0`}
+          className={inputClass.replace('mt-1.5 ', '')}
         />
         <button disabled={pending} className={`${buttonClass.primary} h-auto shrink-0`}>
           {pending ? 'Adding…' : 'Add'}

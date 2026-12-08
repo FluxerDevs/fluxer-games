@@ -49,16 +49,15 @@ const communitySchema = z.object({
     }),
   tags: z
     .string()
-    .transform((value) =>
-      Array.from(
-        new Set(
-          value
-            .split(',')
-            .map((tag) => tag.trim().replace(/\s+/g, ' '))
-            .filter(Boolean),
-        ),
-      ),
-    )
+    .transform((value) => {
+      // Keep the first spelling of each tag, ignoring case: "Co-op, co-op" → ["Co-op"].
+      const tags = new Map<string, string>();
+      for (const raw of value.split(',')) {
+        const tag = raw.trim().replace(/\s+/g, ' ');
+        if (tag && !tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag);
+      }
+      return [...tags.values()];
+    })
     .pipe(
       z
         .array(z.string().max(20, 'Keep each tag under 20 characters.'))
