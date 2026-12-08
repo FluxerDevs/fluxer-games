@@ -5,7 +5,7 @@ import Database from 'better-sqlite3';
 import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 import * as schema from './schema';
 
-export const DATABASE_PATH = path.resolve(process.env.DATABASE_PATH || './data/fluxer-games.db');
+export const DATABASE_PATH = path.resolve(/*turbopackIgnore: true*/ process.env.DATABASE_PATH || './data/fluxer-games.db');
 
 type Db = BetterSQLite3Database<typeof schema>;
 
